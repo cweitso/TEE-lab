@@ -98,6 +98,40 @@ static TEE_Result alloc_resources(void *session, uint32_t param_types,
 	 *   into the AES ciphering operation.
 	 */
 
+	 /* 1. 設定演算法 */
+	switch (params[0].value.a) {
+		case TA_AES_ALGO_ECB:
+			sess->algo = TEE_ALG_AES_ECB_NOPAD;
+			break;
+		case TA_AES_ALGO_CBC:
+			sess->algo = TEE_ALG_AES_CBC_NOPAD;
+			break;
+		case TA_AES_ALGO_CTR:
+			sess->algo = TEE_ALG_AES_CTR;
+			break;
+		default:
+			return TEE_ERROR_BAD_PARAMETERS;
+	}
+
+	/* 2. 設定金鑰大小 */
+	sess->key_size = params[1].value.a;
+	if (sess->key_size != AES128_KEY_BYTE_SIZE && 
+		sess->key_size != AES256_KEY_BYTE_SIZE) {
+		return TEE_ERROR_BAD_PARAMETERS;
+	}
+
+	/* 3. 設定操作模式 */
+	switch (params[2].value.a) {
+		case TA_AES_MODE_ENCODE:
+			sess->mode = TEE_MODE_ENCRYPT;
+			break;
+		case TA_AES_MODE_DECODE:
+			sess->mode = TEE_MODE_DECRYPT;
+			break;
+		default:
+			return TEE_ERROR_BAD_PARAMETERS;
+	}
+
 	/* Free potential previous operation */
 	if (sess->op_handle != TEE_HANDLE_NULL)
 		TEE_FreeOperation(sess->op_handle);

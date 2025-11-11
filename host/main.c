@@ -125,7 +125,8 @@ void set_iv(struct test_ctx *ctx, char *iv, size_t iv_sz)
 
 	memset(&op, 0, sizeof(op));
 	/* TODO: set up parameter type */
-	op.paramTypes = ...;
+	op.paramTypes = TEEC_PARAM_TYPES(TEEC_MEMREF_TEMP_INPUT,
+                                     TEEC_NONE, TEEC_NONE, TEEC_NONE);
 	op.params[0].tmpref.buffer = iv;
 	op.params[0].tmpref.size = iv_sz;
 
@@ -148,7 +149,10 @@ void cipher_buffer(struct test_ctx *ctx, char *in, char *out, size_t sz)
 					 TEEC_NONE, TEEC_NONE);
 
 	/* TODO: based aes_ta.h, assign value to TEEC_Operation */
-
+    op.params[0].tmpref.buffer = in;
+    op.params[0].tmpref.size = sz;
+    op.params[1].tmpref.buffer = out;
+    op.params[1].tmpref.size = sz;
 	res = TEEC_InvokeCommand(&ctx->sess, TA_AES_CMD_CIPHER,
 				 &op, &origin);
 	if (res != TEEC_SUCCESS)

@@ -1,8 +1,11 @@
 CFG_TEE_TA_LOG_LEVEL ?= 4
 CFG_TA_OPTEE_CORE_API_COMPAT_1_1=y
 
-# The UUID for the Trusted Application
-BINARY=5dbac793-f574-4871-8ad3-04331ec17f24
+## The UUID for the Trusted Application (for TA_AES_UUID)
+# BINARY=5dbac793-f574-4871-8ad3-04331ec17f24
+
+# The UUID for the Trusted Application (for new requested UUID)
+BINARY=aed564f1-960e-4117-8bb4-417b4e79c130
 
 -include $(TA_DEV_KIT_DIR)/mk/ta_dev_kit.mk
 
